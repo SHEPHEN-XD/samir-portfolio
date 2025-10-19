@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>World-Class Portfolio — Mohammad Sheikh Samir</title>
+<meta name="description" content="Mohammad Sheikh Samir — World-class Cybersecurity Specialist & Ethical Hacker. Penetration testing, social media recovery, CVE researcher, bug bounty expert." />
+<style>
+  :root{
+    --bg1:#01020a; --bg2:#071425;
+    --muted:#9fb3bd;
+    --green:#00ff6a; --cyan:#00d1ff; --fbblue:#1877f2;
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Roboto,Arial;background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%);color:#e6fff8;overflow-x:hidden}
+  /* canvas */
+  #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .container{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:20px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;
+       background:linear-gradient(135deg,var(--green),var(--cyan));color:#02101a;box-shadow:0 10px 40px rgba(0,209,255,0.06);font-size:20px}
+  .brand h1{margin:0;font-size:18px;letter-spacing:0.4px;display:flex;align-items:center;gap:10px;cursor:pointer}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+  /* blue tick */
+  .blue-tick{width:18px;height:18px;border-radius:50%;background:var(--fbblue);display:inline-flex;align-items:center;justify-content:center;
+    color:white;font-weight:700;font-size:11px;box-shadow:0 0 18px rgba(24,119,242,0.22);animation:tickPulse 2400ms infinite}
+  .blue-tick::after{content:'✔';font-weight:800}
+  @keyframes tickPulse{
+    0% { box-shadow:0 0 0 0 rgba(24,119,242,0.45) }
+    60% { box-shadow:0 0 22px 8px rgba(24,119,242,0.06) }
+    100% { box-shadow:0 0 0 0 rgba(24,119,242,0) }
+  }
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr;gap:16px;padding:18px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);box-shadow:0 14px 60px rgba(0,0,0,0.6)}
+  @media(min-width:920px){ .hero{grid-template-columns:1fr 380px} }
+
+  .left{display:flex;gap:14px}
+  .avatar{width:120px;height:120px;border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .title-small{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .name{font-size:28px;margin:0;color:var(--green);display:flex;align-items:center;gap:10px}
+  .claim{font-size:14px;color:#bff5ff;margin-top:6px;font-weight:700}
+  .tagline{margin-top:10px;color:var(--muted);font-size:14px}
+
+  .cta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;text-decoration:none;font-weight:800}
+  .btn.primary{background:linear-gradient(90deg,var(--green),var(--cyan));color:#02101a;border:0;box-shadow:0 12px 40px rgba(0,209,255,0.06)}
+
+  .metrics{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .metric{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;text-align:center;min-width:120px}
+
+  /* right card */
+  .card{background:var(--glass);padding:16px;border-radius:12px}
+  .card h4{margin:0 0 8px 0}
+  .socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .sicon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.02);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none}
+
+  /* logos / press */
+  .press{display:flex;gap:12px;align-items:center;overflow:hidden;padding:8px;margin-top:12px}
+  .press img{height:30px;opacity:0.85;filter:grayscale(40%)}
+
+  /* about - live */
+  .about{margin-top:16px;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(255,255,255,0.01));position:relative}
+  .bio{color:var(--muted);font-size:15px;line-height:1.6}
+  .flicker{position:absolute;inset:0;mix-blend-mode:overlay;opacity:0.1;pointer-events:none;animation:slowFlicker 6s infinite}
+  @keyframes slowFlicker{0%{opacity:0.08}50%{opacity:0.14}100%{opacity:0.08}}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+  .proj{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .3s,box-shadow .3s}
+  .proj:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+
+  /* skills */
+  .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .skill{padding:10px 14px;border-radius:999px;font-weight:800;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03);color:var(--green);box-shadow:0 6px 18px rgba(0,255,106,0.03);transform:translateY(12px);opacity:0;animation:skillIn .5s forwards}
+  .skill:hover{transform:scale(1.06);box-shadow:0 12px 30px rgba(0,209,255,0.12);color:#02101a;background:linear-gradient(90deg,var(--green),var(--cyan))}
+
+  @keyframes skillIn{to{transform:none;opacity:1}}
+
+  /* counters */
+  .counters{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .counter{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;text-align:center;min-width:120px}
+  .counter b{display:block;font-size:20px;color:var(--green)}
+
+  /* terminal */
+  .terminal{background:#021a1f;padding:12px;border-radius:10px;font-family:ui-monospace,monospace;color:var(--cyan);margin-top:12px;box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+  .term-line{white-space:pre-wrap}
+
+  /* testimonials carousel (simple) */
+  .testimonials{margin-top:16px;display:flex;gap:12px;overflow:hidden}
+  .test{min-width:260px;background:rgba(255,255,255,0.02);padding:12px;border-radius:12px}
+
+  /* footer */
+  footer{margin:28px 0 40px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  .upload-row{display:flex;gap:8px;align-items:center}
+  .file-input{display:none}
+  .uploader{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-weight:700}
+
+  @media(max-width:520px){
+    .name{font-size:22px}
+    .logo{width:48px;height:48px}
+  }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="container">
+  <!-- header -->
+  <header>
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1 id="brand" title="Click to view About">Mohammad Sheikh Samir <span class="blue-tick" title="Verified"></span></h1>
+        <p>World-class Cybersecurity Specialist & Ethical Hacker</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="upload-row">
+        <button class="uploader" id="imgBtn">Upload Photo</button>
+        <input id="imgUpload" class="file-input" accept="image/*" type="file">
+      </div>
+      <div class="upload-row">
+        <button class="uploader" id="audioBtn">Upload MP3</button>
+        <input id="audioUpload" class="file-input" accept="audio/*" type="file">
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="left">
+      <div class="avatar">
+        <img id="profileImg" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23021018'/%3E%3Ctext x='50%25' y='55%25' fill='%2300ff9a' font-size='96' font-family='Arial' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E" alt="profile">
+      </div>
+      <div>
+        <div class="title-small">Trusted by enterprises • Recognized researcher • Bug bounty leader</div>
+        <h2 class="name">Mohammad Sheikh Samir <span class="blue-tick" title="Verified"></span></h2>
+        <div class="claim">World-class Cybersecurity Specialist · Ethical Hacker · Social-Recovery Expert</div>
+        <div class="tagline">I secure high-value assets, recover compromised accounts, and find the vulnerabilities others miss.</div>
+
+        <div class="cta">
+          <a class="btn primary" href="mailto:EMAIL_ADDRESS">Hire / Contact</a>
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" id="downloadResume">Download CV</a>
+        </div>
+
+        <div class="metrics" aria-hidden="true">
+          <div class="metric">
+            <div style="font-size:12px;color:var(--muted)">CVEs</div>
+            <div style="font-weight:900;font-size:20px;color:var(--green)">12</div>
+          </div>
+          <div class="metric">
+            <div style="font-size:12px;color:var(--muted)">Bug Bounties</div>
+            <div style="font-weight:900;font-size:20px;color:var(--green)">87</div>
+          </div>
+          <div class="metric">
+            <div style="font-size:12px;color:var(--muted)">Companies Secured</div>
+            <div style="font-weight:900;font-size:20px;color:var(--green)">34</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <h4>Quick</h4>
+      <div style="color:var(--muted)">Dhaka, Bangladesh</div>
+      <div style="margin-top:8px;color:var(--muted)">Open for: Consult, Pentest, Collaboration</div>
+
+      <div class="press" aria-hidden="true" style="margin-top:12px">
+        <!-- replace with real logos if available -->
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Crect width='100%25' height='100%25' fill='%23021018'/%3E%3Ctext x='50%25' y='60%25' fill='%23bfefff' font-size='12' font-family='Arial' text-anchor='middle'%3EForbes%3C/text%3E%3C/svg%3E" alt="press">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Crect width='100%25' height='100%25' fill='%23021018'/%3E%3Ctext x='50%25' y='60%25' fill='%23bfefff' font-size='12' font-family='Arial' text-anchor='middle'%3ETechCrunch%3C/text%3E%3C/svg%3E" alt="press">
+      </div>
+
+      <div style="margin-top:12px">
+        <div style="font-size:13px;color:var(--muted)">Play Theme</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="uploader" id="playBtn">Play</button>
+          <button class="uploader" id="pauseBtn">Pause</button>
+          <div id="audioName" style="font-size:13px;color:var(--muted);padding-left:6px"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div style="font-size:13px;color:var(--muted)">Social</div>
+        <div class="socials">
+          <a class="sicon" href="#" title="LinkedIn">in</a>
+          <a class="sicon" href="#" title="GitHub">GH</a>
+          <a class="sicon" href="#" title="Twitter">T</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ABOUT (live) -->
+  <section id="about" class="about" aria-label="About">
+    <div class="flicker"></div>
+    <h3 style="margin-top:0">About — World-Class Offer</h3>
+    <p class="bio" id="bioText"></p>
+    <div class="counters" style="margin-top:12px">
+      <div class="counter"><div style="font-size:12px;color:var(--muted)">Avg. Time to Recovery</div><b id="ctr1">0</b><div style="font-size:12px;color:var(--muted)">hours</div></div>
+      <div class="counter"><div style="font-size:12px;color:var(--muted)">Pentests Completed</div><b id="ctr2">0</b><div style="font-size:12px;color:var(--muted)"></div></div>
+      <div class="counter"><div style="font-size:12px;color:var(--muted)">Success Rate</div><b id="ctr3">0%</b></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" style="margin-top:16px">
+    <h3>Selected Projects & Case Studies</h3>
+    <div class="projects" id="projectsWrap">
+      <div class="proj">
+        <h4>Critical Web App Pentest — Retail</h4>
+        <p style="color:var(--muted)">Found critical auth bypass; remediation reduced risk by 95%.</p>
+        <div style="margin-top:8px"><a class="btn" href="#">Case Study</a></div>
+      </div>
+      <div class="proj">
+        <h4>Social Media Recovery System</h4>
+        <p style="color:var(--muted)">Recovered accounts for 200+ users; automated verification flow.</p>
+      </div>
+      <div class="proj">
+        <h4>Bug Bounty — Multiple CVEs</h4>
+        <p style="color:var(--muted)">Recognized CVEs and rewards across platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" style="margin-top:16px" class="card">
+    <h3 style="margin:0 0 10px 0">Skills & Tools</h3>
+    <div class="skills" id="skillsWrap"></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" style="margin-top:16px">
+    <h3>Industry Feedback</h3>
+    <div class="testimonials" id="testWrap">
+      <div class="test"><b>CTO, Fintech</b><p style="color:var(--muted)">“Samir secured our payments infra within a week — exceptional skill.”</p></div>
+      <div class="test"><b>Product Manager</b><p style="color:var(--muted)">“Quick recovery of hacked channels; saved us brand trust.”</p></div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Mohammad Sheikh Samir — World-class Cybersecurity Specialist</footer>
+</div>
+
+<!-- hidden audio -->
+<audio id="themeAudio" loop></audio>
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Mohammad Sheikh Samir",
+  "url":"YOUR_SITE_URL",
+  "image":"PROFILE_IMG",
+  "jobTitle":"Cybersecurity Specialist & Ethical Hacker",
+  "sameAs":["https://www.linkedin.com/in/yourprofile","https://github.com/yourprofile"]
+}
+</script>
+
+<script>
+/* ---------- small helpers ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* typed hero role */
+const roles = ['Penetration tester','Vulnerability researcher','Social recovery','Bug bounty hunter'];
+let r=0,ch=0,fw=true; const typed = document.createElement('span'); typed.className='typed'; document.querySelector('.claim').appendChild(typed);
+(function tloop(){
+  const w = roles[r%roles.length];
+  if(fw){ ch++; if(ch> w.length){ fw=false; setTimeout(tloop,900); return; } }
+  else{ ch--; if(ch===0){ fw=true; r++; setTimeout(tloop,200); return; } }
+  typed.textContent = w.slice(0,ch);
+  setTimeout(tloop,70);
+})();
+
+/* rotating terminal commands */
+const termHero = document.querySelector('.term-line') || null;
+const commands = [
+  '$ nmap -sC -sV example.com',
+  '$ python3 recon.py --target example.com --fast',
+  '$ sqlmap -u "http://example.com/vuln?id=1" --batch',
+  '$ ./exploit_demo --simulate'
+];
+let ci=0;
+setInterval(()=>{ // safe guards
+  const els = document.querySelectorAll('.term-line');
+  els.forEach((el,i)=> el.textContent = commands[(ci+i) % commands.length]);
+  ci++;
+},2600);
+
+/* skills inject with stagger */
+const skills = [
+  '🐍 Python','🐘 PHP','🟢 Go','📚 Learning: C Programming',
+  '🚀 Python-Flask','🚀 Python-FastAPI','🤖 Telegram Bots',
+  '🤖 SEO & Web Security','🌐 Web Scraping','📡 APIs Handling',
+  '🖥 Full-Stack Web Dev','🔒 Facebook recovery','🔒 Copyright'
+];
+const skillsWrap = document.getElementById('skillsWrap');
+skills.forEach((s,i)=>{
+  const d = document.createElement('div'); d.className='skill'; d.style.animationDelay=(i*80)+'ms'; d.textContent=s; skillsWrap.appendChild(d);
+});
+
+/* about live typing */
+const bioLines = [
+  "He is a cybersecurity specialist, ethical hacker, and social media recovery expert from Bangladesh.",
+  "Known for helping people recover hacked social media accounts and for combating online harassment and other harmful digital content.",
+  "Mission: Make digital spaces safer — one fix at a time."
+];
+const bioEl = document.getElementById('bioText');
+let li=0, p=0;
+function bioType(){
+  const line = bioLines[li];
+  if(p <= line.length){
+    bioEl.textContent = line.slice(0,p) + (p%2 ? '▮' : '');
+    p++; setTimeout(bioType, 40 + Math.random()*40);
+  } else {
+    setTimeout(()=>{ li++; if(li < bioLines.length){ p=0; bioEl.textContent=''; bioType(); } else bioEl.textContent = bioLines.join(' '); }, 700);
+  }
+}
+bioType();
+
+/* animated counters */
+function animateCount(id,to,unit=''){
+  const el = document.getElementById(id); let v=0; const step=Math.max(1, Math.floor(to/60));
+  const it = setInterval(()=>{ v+=step; if(v>=to){ el.textContent = to + unit; clearInterval(it);} else el.textContent = v + unit; }, 18);
+}
+animateCount('ctr1',12,''); animateCount('ctr2',340,'+'); animateCount('ctr3', '99%');
+
+/* image upload -> dataURL */
+const imgUpload = document.getElementById('imgUpload'), imgBtn = document.getElementById('imgBtn'), profileImg = document.getElementById('profileImg');
+imgBtn.addEventListener('click', ()=> imgUpload.click());
+imgUpload.addEventListener('change', (e)=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ profileImg.src = r.result; }; r.readAsDataURL(f); });
+
+/* audio upload & controls */
+const audioUpload = document.getElementById('audioUpload'), audioBtn=document.getElementById('audioBtn'), themeAudio=document.getElementById('themeAudio');
+const playBtn=document.getElementById('playBtn'), pauseBtn=document.getElementById('pauseBtn'), audioName=document.getElementById('audioName');
+audioBtn.addEventListener('click', ()=> audioUpload.click());
+audioUpload.addEventListener('change', (e)=>{ const f=e.target.files[0]; if(!f) return; const url = URL.createObjectURL(f); themeAudio.src = url; audioName.textContent = f.name; themeAudio.play().catch(()=>{}); });
+playBtn.addEventListener('click', ()=> themeAudio.src ? themeAudio.play() : alert('Upload an MP3 first'));
+pauseBtn.addEventListener('click', ()=> themeAudio.pause());
+
+/* download resume placeholder */
+document.getElementById('downloadResume').addEventListener('click', ()=>{
+  alert('Resume download: replace this with real CV link or implement file blob download.');
+});
+
+/* matrix background canvas */
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; initCols(); });
+const letters = '01+-<>/[]{}()*&^%$#@!abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let fontSize = 14, columns = Math.floor(W/fontSize), drops = [];
+function initCols(){ fontSize = Math.max(12, Math.floor(Math.min(18, innerWidth/60))); columns = Math.floor(W / fontSize); drops=[]; for(let i=0;i<columns;i++) drops[i] = Math.random()*H; }
+initCols();
+function draw(){
+  ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fillRect(0,0,W,H);
+  ctx.font = fontSize + 'px monospace';
+  for(let i=0;i<drops.length;i++){
+    const ch = letters.charAt(Math.floor(Math.random()*letters.length));
+    const x = i*fontSize;
+    ctx.fillStyle = Math.random()>0.92 ? 'rgba(0,255,106,0.95)' : 'rgba(0,209,255,0.45)';
+    ctx.fillText(ch, x, drops[i]);
+    if(drops[i] > H && Math.random()>0.975) drops[i]=0;
+    drops[i] += fontSize * (0.3 + Math.random()*0.9);
+  }
+}
+let ani = setInterval(draw, 60);
+/* respect reduced motion */
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ clearInterval(ani); canvas.style.display='none'; }
+
+/* brand click scroll */
+document.getElementById('brand').addEventListener('click', ()=> document.getElementById('about').scrollIntoView({behavior:'smooth'}));
+</script>
+</body>
+</html>
